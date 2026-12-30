@@ -1,0 +1,27 @@
+# 本机缓存与私有配置
+.DS_Store
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.godot/
+export_credentials.cfg
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.blend[0-9]*
+
+# 本机试玩成品、历史录像与封版副本。旧美术资料已移入 archive。
+/output/
+/archive/
+*.blend
+*.blend1
+*.mp4
+*.mov
+*.webm
+*.app
+*.zip
+*.exr

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d1c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>暮钟之誓 · 月下城</title>
+  <link rel="icon" href="@@ICON@@">
+  <link rel="apple-touch-icon" href="@@ICON@@">
+  <style>@@CSS@@</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M9 21v-6H3m18 0h-6v6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3v16H6zm9 0h3v16h-3z" fill="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 32 32"><path d="M21 3A14 14 0 1 0 29 22A12 12 0 0 1 21 3" fill="currentColor" stroke="none"/><path d="m23 6 1.6 6L30 14l-5.4 1.5L23 21l-1.5-5.5L16 14l5.5-2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ornament" viewBox="0 0 70 70"><g fill="none" stroke="#c29f67" stroke-width="1.1"><path d="M3 67V13L13 3H67M8 48V18L18 8H48M9 30l13-6 8-15M4 38l7-3 6-10 8-8 10-6 3-7"/><path d="M13 10Q7 6 6 16Q12 18 13 10ZM10 13Q6 7 16 6Q18 12 10 13Z"/><path d="m12 12 9 4-5 5zM4 60l3-6-3-6-3 6zM60 4l-6 3-6-3 6-3z" fill="#e3bd80" stroke="none"/></g></symbol>
+    <symbol id="i-mark" viewBox="0 0 160 16"><g fill="currentColor"><path d="M0 8 58 7l9-5 9 6-9 6-9-5zM160 8 102 7l-9-5-9 6 9 6 9-5z" fill-opacity=".65"/><path d="m80 0 6 8-6 8-6-8zM42 8l5-3 5 3-5 3zM118 8l-5-3-5 3 5 3z"/></g></symbol>
+  </defs>
+</svg>
+<main id="app" aria-label="暮钟之誓，横版探索动作游戏">
+  <header>
+    <h1><img src="@@LOGO@@" alt="暮钟之誓"></h1>
+    <div class="utilities">
+      <button class="utility sound" data-ui="sound" aria-label="关闭声音" title="声音"><svg><use href="#i-volume"/></svg></button>
+      <button class="utility full" data-ui="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </header>
+  <section class="device" id="device">
+    <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+    <div class="bezel">
+      <svg class="ornament tl"><use href="#i-ornament"/></svg><svg class="ornament tr"><use href="#i-ornament"/></svg>
+      <svg class="ornament bl"><use href="#i-ornament"/></svg><svg class="ornament br"><use href="#i-ornament"/></svg>
+      <div class="screen" id="screen" role="application" aria-label="游戏画面">
+        <canvas width="320" height="192" id="world" aria-hidden="true"></canvas>
+        <canvas width="1280" height="768" id="labels" aria-hidden="true"></canvas>
+        <button id="location" data-ui="map" aria-label="查看地图">
+          <span class="loc-diamond"></span><span id="roomName">暮色长桥</span><span id="roomNumber">01</span>
+        </button>
+        <div id="loader"><img src="@@ICON@@" alt=""><span>正在点亮暮钟…</span></div>
+      </div>
+    </div>
+    <div class="wing wing-l">
+      <button class="shoulder" data-key="l" aria-label="L 后撤" title="Q · 后撤"><b>L</b><span>后撤</span></button>
+      <div class="controls controls-l">
+        <div id="dpad" aria-label="方向键" role="group">
+          <div class="cross-shadow"></div>
+          <div class="cross-edge"></div>
+          <div class="cross">
+            <span class="direction north" data-dir="up"><i></i></span>
+            <span class="direction east" data-dir="right"><i></i></span>
+            <span class="direction south" data-dir="down"><i></i></span>
+            <span class="direction west" data-dir="left"><i></i></span>
+            <span class="center"></span>
+          </div>
+        </div>
+      </div>
+      <button class="system" data-ui="map" aria-label="地图" title="Tab · 地图"><svg><use href="#i-map"/></svg><span>地图</span></button>
+      <div class="grille"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="wing wing-r">
+      <button class="shoulder" data-key="r" aria-label="R 星火" title="W · 星火"><b>R</b><span>星火</span></button>
+      <div class="controls controls-r">
+        <button class="action key-b" data-key="b" aria-label="B 攻击" title="X · 攻击"><b>B</b></button>
+        <button class="action key-a" data-key="a" aria-label="A 跳跃" title="Z · 跳跃"><b>A</b></button>
+      </div>
+      <button class="system" data-ui="pause" aria-label="暂停" title="Esc · 暂停"><svg><use href="#i-pause"/></svg><span>暂停</span></button>
+      <div class="grille"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+  <footer class="hints" aria-label="键盘按键">
+    <span><kbd>←</kbd><kbd>→</kbd> 移动</span>
+    <span><kbd>↑</kbd> 互动</span>
+    <span><kbd>↓</kbd> 下蹲</span>
+    <span><kbd>Z</kbd> 跳跃</span>
+    <span><kbd>X</kbd> 攻击</span>
+    <span><kbd>Q</kbd> 后撤</span>
+    <span><kbd>W</kbd> 星火</span>
+    <span><kbd>Tab</kbd> 地图</span>
+    <span><kbd>Esc</kbd> 暂停</span>
+  </footer>
+  <div class="portrait-help"><span>↑ 互动</span><i></i><span>↓ 下蹲</span><i></i><span>B 攻击</span><i></i><span>A 跳跃</span></div>
+  <div id="overlay" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="panelTitle" class="panel">
+      <button id="close" data-ui="resume" class="utility" aria-label="继续游戏"><svg><use href="#i-close"/></svg></button>
+      <div id="panelContent"></div>
+    </section>
+  </div>
+</main>
+<script>
+const ROOMS=@@ROOMS@@;
+const PACK=@@ART@@;
+@@CODE@@
+</script>
+</body>
+</html>

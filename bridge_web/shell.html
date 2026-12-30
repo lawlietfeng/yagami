@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070914">
+<title>暮钟之誓 · 暮色长桥 V2.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111423' stroke='%23d6b482' stroke-width='2'/%3E%3Cpath fill='%23eac98b' d='M32 8L38 19Q48 23 45 39L51 46H13L19 39Q16 23 26 19Z M26 49H38L32 56Z'/%3E%3C/svg%3E">
+<style>/* 样式 */</style>
+</head>
+<body>
+<main id="stage" aria-label="暮色长桥横版动作游戏">
+  <canvas id="scene" width="1920" height="1080" aria-label="游戏画面。左右移动，空格跳，J 攻击，K 闪避。按 Esc 查看全部操作。"></canvas>
+  <div id="loading">正在点亮烛火…</div>
+  <div id="audio-note" role="status" hidden></div>
+  <div id="utility" hidden>
+    <button id="audio" aria-label="关闭声音" title="声音">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8 M19 5q7 7 0 14"/><path id="silent" d="M16 9l6 6m0-6l-6 6"/></svg>
+    </button>
+    <button id="expand" aria-label="进入全屏" title="全屏 F">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+    <button id="pause" aria-label="暂停与配装" title="暂停与配装 Esc">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+    </button>
+  </div>
+  <section id="title" class="page" hidden>
+    <div class="logotype">
+      <svg class="mark" viewBox="0 0 178 66" aria-hidden="true">
+        <g stroke="currentColor" fill="none" stroke-width=".88">
+          <path d="M1 46h52l4 4 4-4h12m32 0h12l4 4 4-4h52M27 42h23l7-4 7 4h8m34 0h8l7-4 7 4h23"/>
+          <circle cx="89" cy="34" r="23"/><path d="M90 7a27 27 0 1 0 25 35 M64 29a26 26 0 0 1 51 0 M89 0v17m0 36v13"/>
+          <path fill="currentColor" d="M89 1l2 7-2 5-2-5zM89 18l2 5q8 3 7 12l4 6H76l4-6q-1-9 7-12zM86 44h6l-3 5z"/>
+          <path d="M82 34q0-5 4-8m-6 12h18" stroke="#493d38"/>
+        </g>
+      </svg>
+      <h1>暮钟之誓</h1>
+      <div class="chapter"><span></span>暮色长桥<span></span></div>
+    </div>
+    <div class="startbox">
+      <div class="buttons">
+        <button class="mainbtn" id="trial">直接试招</button>
+        <button class="minor" id="start">开始旅程</button>
+      </div>
+      <div id="entryhint">T 直接试招　·　Enter 启程</div>
+    </div>
+  </section>
+  <section id="pausepage" class="page shade" hidden>
+    <div class="paper">
+      <div class="chapter"><span></span>旅人手记<span></span></div>
+      <h2 id="where"></h2>
+      <div class="columns">
+        <div class="inventory">
+          <h3>武器与招式</h3>
+          <button id="equip" class="slot"><b id="weapon"></b><small id="weaponText"></small></button>
+          <div class="slot violet"><b id="bat"></b><small id="batText"></small></div>
+          <div class="slot mint"><b id="spider"></b><small id="spiderText"></small></div>
+          <div class="collect" id="collection"></div>
+        </div>
+        <div class="help">
+          <h3>操作</h3>
+          <div><b>A / D</b>移动 <b>S</b>下蹲</div>
+          <div><b>空格</b>跳跃，长按跳得更高</div>
+          <div><b>S + 空格</b>穿过悬台下落</div>
+          <div><b>J</b>剑连斩，鞭可长按</div>
+          <div><b>K</b>闪避，配合方向穿过敌人</div>
+          <div><b>Q</b>换武器 <b>E</b>交互</div>
+          <div><b>W + I</b>抓吊环，空格松手</div>
+          <div><b>Esc / Tab</b>暂停 <b>F</b>全屏</div>
+        </div>
+      </div>
+      <p id="guide"></p>
+      <div class="buttons"><button id="resume" class="mainbtn">继续游戏</button><button class="minor" id="home">回到标题</button><button class="minor" id="restart">重新开始</button></div>
+      <small id="savehint"></small>
+    </div>
+  </section>
+  <section id="confirm" class="page shade" hidden>
+    <div class="ending">
+      <h2>重新开始旅程？</h2>
+      <p>将清除这份网页存档中的武器、招式和通关进度。</p>
+      <div class="buttons"><button id="cancel" class="mainbtn">保留存档</button><button class="minor" id="reset">清除并重来</button></div>
+    </div>
+  </section>
+  <section id="finish" class="page shade" hidden>
+    <div class="ending">
+      <div class="chapter"><span></span>暮色长桥<span></span></div>
+      <h2 id="endtitle"></h2>
+      <p id="result"></p>
+      <p id="summary"></p>
+      <div class="buttons"><button class="mainbtn" id="proceed"></button><button class="minor" id="again" hidden>再战卫长</button><button class="minor" id="retreat" hidden>返回吊桥塔</button></div>
+      <small id="againhint">按 Enter 继续</small>
+    </div>
+  </section>
+  <div id="touch" hidden>
+    <div class="left-pad">
+      <button data-btn="left" aria-label="左移">◀</button><button data-btn="right" aria-label="右移">▶</button>
+      <button data-btn="crouch">蹲</button><button data-btn="up">上</button>
+    </div>
+    <button data-btn="use" id="interact">交互</button>
+    <button id="againTouch" hidden>重试</button>
+    <div class="right-pad">
+      <button data-btn="swap" hidden>切换</button><button data-btn="spider" hidden>蛛丝</button>
+      <button data-btn="bat" hidden>化蝠</button><button data-btn="dash">闪避</button>
+      <button data-btn="jump">跳</button><button data-btn="attack">攻</button>
+    </div>
+  </div>
+</main>
+<div id="rotate">横屏可以看清整座长桥</div>
+<script type="module">
+/* 资源 */
+/* 运行 */
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/traveller.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/king.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/dust.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/controls.gd" id="5"]
+
+[ext_resource type="Script" path="res://scripts/scarf.gd" id="6"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(4096, 180)
+
+[sub_resource type="RectangleShape2D" id="Player"]
+size = Vector2(60, 275)
+
+[node name="Belfry" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sky" type="Node2D" parent="."]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Bridge" type="StaticBody2D" parent="World"]
+position = Vector2(960, 919)
+
+[node name="Surface" type="CollisionShape2D" parent="World/Bridge"]
+shape = SubResource("Floor")
+
+[node name="King" type="Node2D" parent="World"]
+position = Vector2(1406, 829)
+script = ExtResource("3")
+
+[node name="Scarf" type="Polygon2D" parent="World"]
+script = ExtResource("6")
+
+[node name="Traveller" type="CharacterBody2D" parent="World"]
+position = Vector2(552, 829)
+floor_snap_length = 8.0
+script = ExtResource("2")
+
+[node name="Collider" type="CollisionShape2D" parent="World/Traveller"]
+position = Vector2(0, -137.5)
+shape = SubResource("Player")
+
+[node name="Atmosphere" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="Touch" type="Node2D" parent="."]
+script = ExtResource("5")

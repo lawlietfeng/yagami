@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_world"]
+[ext_resource type="Script" path="res://actors/traveller/traveller.gd" id="2_actor"]
+[ext_resource type="Script" path="res://stage/effects.gd" id="3_fx"]
+
+[sub_resource type="RectangleShape2D" id="BridgeFloor"]
+size = Vector2(1536, 90)
+
+[sub_resource type="RectangleShape2D" id="Character"]
+size = Vector2(12, 66)
+
+[node name="Dusk" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Distance" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Playfield" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Bridge" type="Node2D" parent="Playfield"]
+
+[node name="Stone" type="StaticBody2D" parent="Playfield/Bridge"]
+position = Vector2(768, 315)
+
+[node name="StoneShape" type="CollisionShape2D" parent="Playfield/Bridge/Stone"]
+shape = SubResource("BridgeFloor")
+
+[node name="Effects" type="Node2D" parent="Playfield/Bridge"]
+script = ExtResource("3_fx")
+
+[node name="Traveller" type="CharacterBody2D" parent="Playfield/Bridge"]
+script = ExtResource("2_actor")
+
+[node name="Body" type="CollisionShape2D" parent="Playfield/Bridge/Traveller"]
+position = Vector2(0, -33)
+shape = SubResource("Character")
+
+[node name="View" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+centered = false
+texture_filter = 1
+
+[node name="Touch" type="Node2D" parent="."]

@@ -1,0 +1,33 @@
+; 《暮钟之誓》第一章开发工程
+config_version=5
+
+[application]
+config/name="暮钟之誓 · 潮汐之印开发"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://stage/icon.png"
+run/main_scene="res://chapter/chapter.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.09, 0.055, 0.134, 1)
+run/max_fps=120
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/dpi/allow_hidpi=true
+
+[physics]
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=12
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.09, 0.055, 0.134, 1)
+anti_aliasing/quality/msaa_2d=0
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
